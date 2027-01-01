@@ -24,7 +24,14 @@ function predict(text) {
   if (Math.abs(difference) < 0.1) return "Inconclusive";
   return difference > 0 ? "Likely spam" : "Likely legitimate";
 }
+const email = document.getElementById("email");
+const result = document.getElementById("result");
+
+email.addEventListener("input", () => {
+  result.textContent = "";
+});
+
 document.getElementById("form").addEventListener("submit", event => {
   event.preventDefault();
-  document.getElementById("result").textContent = predict(document.getElementById("email").value);
+  result.textContent = email.value.trim() ? predict(email.value) : "Enter an email to analyze";
 });
